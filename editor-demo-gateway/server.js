@@ -20,6 +20,7 @@ const EDITOR_HOST_INTERNAL_URL =
   process.env.OKD_EDITOR_HOST_INTERNAL_URL || "http://editor-demo-gateway:3000";
 const EDITOR_INTERNAL_URL = process.env.OKD_EDITOR_INTERNAL_URL || "http://editor";
 const PUBLIC_EDITOR_URL = process.env.OKD_PUBLIC_EDITOR_URL || "";
+const DISABLE_EDITOR_PLUGINS = process.env.OKD_DISABLE_PLUGINS !== "false";
 const JWT_SECRET = process.env.OKD_JWT_SECRET || "";
 const JWT_TTL_SECONDS = Number(process.env.OKD_JWT_TTL_SECONDS || 3600);
 const DEMO_ACCESS_TOKEN = process.env.OKD_DEMO_ACCESS_TOKEN || "";
@@ -1693,7 +1694,25 @@ async function route(req, res) {
     return;
   }
 
+  const editorPath = unversionedEditorPath(url.pathname);
+  if (DISABLE_EDITOR_PLUGINS && editorPath === "/plugins.json" && (req.method === "GET" || req.method === "HEAD")) {
+    const send = req.method === "HEAD" ? sendJsonHead : sendJson;
+    send(res, 200, { url: "", pluginsData: [], autostart: [] });
+    return;
+  }
+  if (isDisabledPluginPath(editorPath)) {
+    sendText(res, 404, "Not found");
+    return;
+  }
   await proxyEditor(req, res);
+}
+
+function unversionedEditorPath(pathname) {
+  return pathname.replace(/^\/\d+\.\d+\.\d+-[\w.-]+(?=\/)/, "");
+}
+
+function isDisabledPluginPath(pathname) {
+  return DISABLE_EDITOR_PLUGINS && /^\/(?:ai-proxy|sdkjs-plugins)(?:\/|$)/.test(pathname);
 }
 
 async function proxyEditor(req, res, bodyBuffer) {
@@ -1828,6 +1847,10 @@ function proxyEditorUpgrade(req, socket, head) {
     return;
   }
 
+  if (isDisabledPluginPath(unversionedEditorPath(url.pathname))) {
+    socket.end("HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
+    return;
+  }
   const target = new URL(req.url, EDITOR_INTERNAL_URL);
   const forwardedHost = req.headers.host || target.host;
   const net = require("net");

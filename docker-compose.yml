@@ -6,7 +6,7 @@ services:
       context: ./editor-engine
       dockerfile: server/Dockerfile.level1
       args:
-        OKD_EDITOR_BASE_IMAGE: "${OKD_EDITOR_BASE_IMAGE:-ghcr.io/euro-office/documentserver:v9.3.1}"
+        OKD_EDITOR_BASE_IMAGE: "${OKD_EDITOR_BASE_IMAGE:-ghcr.io/euro-office/documentserver:v9.3.8@sha256:0f19cb676d48f85b826e199ac9e773ea12130f7d32bfc9a45e86aea320441b8a}"
     image: okai-docs-engine:level1
     container_name: okai-docs-engine-local
     restart: unless-stopped
@@ -20,7 +20,7 @@ services:
       JWT_IN_BODY: "false"
       ALLOW_PRIVATE_IP_ADDRESS: "true"
       EXAMPLE_ENABLED: "false"
-      OKD_DISABLE_PLUGINS: "true"
+      PLUGINS_ENABLED: "false"
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost/healthcheck | grep -q true"]
       interval: 30s
@@ -31,6 +31,9 @@ services:
       - okai_docs_engine_db:/var/lib/postgresql
       - okai_docs_engine_rabbitmq:/var/lib/rabbitmq
       - okai_docs_engine_redis:/var/lib/redis
+      - okai_docs_engine_data:/var/www/euro-office/Data
+      - okai_docs_engine_lib:/var/lib/euro-office
+      - okai_docs_engine_logs:/var/log/euro-office
 
   editor-demo-gateway:
     build:
@@ -48,6 +51,7 @@ services:
     environment:
       OKD_EDITOR_HOST_INTERNAL_URL: "http://editor-demo-gateway:3000"
       OKD_EDITOR_INTERNAL_URL: "http://editor-engine"
+      OKD_DISABLE_PLUGINS: "true"
       OKD_PUBLIC_EDITOR_URL: "${OKD_PUBLIC_EDITOR_URL:-}"
       OKD_DEMO_ACCESS_TOKEN: "${OKD_DEMO_ACCESS_TOKEN:-}"
       OKD_DEMO_ACCESS_PARAM: "${OKD_DEMO_ACCESS_PARAM:-okd_access}"
@@ -77,4 +81,7 @@ volumes:
   okai_docs_engine_db:
   okai_docs_engine_rabbitmq:
   okai_docs_engine_redis:
+  okai_docs_engine_data:
+  okai_docs_engine_lib:
+  okai_docs_engine_logs:
   okai_docs_demo_gateway_files:

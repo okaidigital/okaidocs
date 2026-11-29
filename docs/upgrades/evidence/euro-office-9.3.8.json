@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-29",
+  "host": "okaidocs1",
+  "platform": "linux/amd64",
+  "isolation": {
+    "internalNetwork": true,
+    "publishedPorts": false
+  },
+  "imageVerification": {
+    "configDigests": {
+      "okai-docs-engine:9.3.8-amd64-candidate": "sha256:e43b63525a0c725843f100972252968327f681343cb92381fd379deb6d461e13",
+      "okai-docs-demo-gateway:9.3.8-amd64-candidate": "sha256:51665151ddbba125c089bdd600a13440c8628b798cdb809adc209b3a408d3b37"
+    },
+    "targetDigests": {
+      "okai-docs-engine:9.3.8-amd64-candidate": "sha256:7db1d00776614332a635da0208aa4e44ce811648c2b567997e229772b091868d",
+      "okai-docs-demo-gateway:9.3.8-amd64-candidate": "sha256:5189b69f30eb5f013c903efe8f4b86695653e1a689838ae7d3735559ce035ca2"
+    },
+    "rootFilesystemMatched": true
+  },
+  "persistence": {
+    "remappedMounts": {
+      "/var/www/onlyoffice/Data": "/var/www/euro-office/Data",
+      "/var/lib/onlyoffice": "/var/lib/euro-office",
+      "/var/log/onlyoffice": "/var/log/euro-office"
+    },
+    "seededVolumeTypes": [
+      "data",
+      "lib",
+      "logs"
+    ],
+    "restoredPublicPostgresTables": 2,
+    "rabbitMqDurableTopology": {
+      "vhosts": 1,
+      "queues": 4,
+      "exchanges": 2,
+      "bindings": 1
+    },
+    "rabbitMqProductionMessagesReplayed": false,
+    "redisLegacyState": "empty_volume_no_local_daemon"
+  },
+  "iframe": {
+    "review": {
+      "revisionTab": true,
+      "trackingEnabled": true,
+      "forceSave": {
+        "callback": 6,
+        "trackedInsertion": true
+      },
+      "reopened": {
+        "callback": 2,
+        "trackedInsertion": true,
+        "newKey": true
+      },
+      "decisions": {
+        "accepted": 1,
+        "rejected": 1,
+        "callback": 6
+      }
+    },
+    "editing": {
+      "resolvedIcons": 6,
+      "forceSave": {
+        "status": 6,
+        "version": 2,
+        "textAndPageField": true
+      },
+      "closed": {
+        "status": 2,
+        "version": 3
+      },
+      "reopened": {
+        "newKey": true,
+        "textAndPageField": true,
+        "ready": true
+      }
+    }
+  },
+  "closeout": {
+    "syntheticSessionsRemoved": 5,
+    "rehearsalVolumesRemoved": 8,
+    "productionRuntimeMatchedPreflight": true,
+    "productionHealth": true,
+    "sshRule": "Deny"
+  }
+}

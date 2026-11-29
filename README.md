@@ -4,18 +4,19 @@ Okai Docs is the local editor integration harness used by Okai for iframe embedd
 temporary brokered document sessions, force-save validation, and UI customization
 work.
 
-The editor engine is built on top of the Euro-Office DocumentServer image:
+The editor engine uses the pinned Euro-Office DocumentServer 9.3.8 image.
 
 ```text
-ghcr.io/euro-office/documentserver:v9.3.1
+ghcr.io/euro-office/documentserver:v9.3.8@sha256:0f19cb676d48f85b826e199ac9e773ea12130f7d32bfc9a45e86aea320441b8a
 ```
 
 Euro-Office is used as the upstream base because it publishes DocumentServer under
 AGPLv3 without the extra logo/trademark clauses that existed in the previous
 upstream lineage. Okai-specific changes are layered on top at build time: iframe
 headers, JWT signing, brokered temporary saves, plugin/AI disablement, PT-BR
-locales, ribbon icon overrides, UI restrictions, blank internal pages, and Visio
-removal.
+locale overrides, ribbon icons, UI restrictions, and blank internal pages.
+The image uses the packaged DocumentServer and converter binaries with their
+matching client bundles. See `NOTICE.md` for the upstream and security references.
 
 ## Quick Start
 
@@ -60,6 +61,6 @@ This repository keeps the runtime overlay aligned with the Euro-Office AGPLv3
 base. The full AGPLv3 license text is available in `LICENSE`, and public
 attribution notes are in `NOTICE.md`.
 
-The image build context copies only the runtime files needed by the current
-deployment; unrelated legacy source trees are not part of this public runtime
-source tree.
+The image build context includes the overlay files listed in
+`editor-engine/.dockerignore`. The tracked JavaScript server trees document
+changes from the previous 9.3.1 integration.
