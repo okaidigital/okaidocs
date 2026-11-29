@@ -18,3 +18,9 @@ generated deployment packages, Docker volumes, and machine-specific overrides.
 
 Third-party Node.js dependencies are declared through the committed
 `package.json` and `npm-shrinkwrap.json` files in the runtime source tree.
+
+The 9.3.1 engine build applies the DOCX picker fix from
+[Euro-Office/web-apps#320](https://github.com/Euro-Office/web-apps/pull/320)
+to the packaged JavaScript. It restores the native sprite icons in the
+page-number and text-wrapping pickers and preserves the upstream bundle's
+notices. The build regenerates the asset cache tag.
