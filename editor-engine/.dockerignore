@@ -2,24 +2,18 @@
 
 !server/
 !server/Dockerfile.level1
-!server/Common/
-!server/Common/**
-!server/DocService/
-!server/DocService/**
-!server/FileConverter/
-!server/FileConverter/**
 !server/branding/
 !server/branding/**
 !server/patches/
-!server/patches/**
+!server/patches/ribbon-icons/
+!server/patches/ribbon-icons/**
+!server/patches/install-okai-editor.py
 
 !web-apps/
 !web-apps/apps/
 !web-apps/apps/api/
 !web-apps/apps/api/documents/
 !web-apps/apps/api/documents/api.js
-!web-apps/apps/api/documents/cache-scripts.html
-!web-apps/apps/api/documents/preload.html
 !web-apps/apps/documenteditor/
 !web-apps/apps/documenteditor/main/
 !web-apps/apps/documenteditor/main/locale/

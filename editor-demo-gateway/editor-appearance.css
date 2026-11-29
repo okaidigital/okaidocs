@@ -262,6 +262,9 @@
 .group:has(#slot-btn-interface-theme), .group:has(#slot-chk-toolbar),
 .elset:has(#slot-chk-leftmenu), .separator-theme { display: none !important; }
 
+/* O host Okai não oferece o seletor do Nextcloud. */
+#slot-btn-smartpicker { display: none !important; }
+
 /* A fonte compartilhada exige entrelinha suficiente para rótulos em duas linhas. */
 #toolbar :is(.btn, .btn-group).x-huge { height: 56px !important; }
 #toolbar .x-huge .inner-box-icon { height: 28px !important; }

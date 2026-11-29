@@ -3,7 +3,7 @@
 Okai Docs uses Euro-Office DocumentServer as the upstream editor runtime base:
 
 ```text
-ghcr.io/euro-office/documentserver:v9.3.1
+ghcr.io/euro-office/documentserver:v9.3.8@sha256:0f19cb676d48f85b826e199ac9e773ea12130f7d32bfc9a45e86aea320441b8a
 ```
 
 The modified runtime source for Okai's public editor deployment is published in
@@ -16,11 +16,14 @@ This repository intentionally excludes private runtime state such as real
 environment files, Cloudflare credentials, local document sessions, logs,
 generated deployment packages, Docker volumes, and machine-specific overrides.
 
-Third-party Node.js dependencies are declared through the committed
-`package.json` and `npm-shrinkwrap.json` files in the runtime source tree.
-
-The 9.3.1 engine build applies the DOCX picker fix from
+The [Euro-Office 9.3.8 release and source tree](https://github.com/Euro-Office/DocumentServer/releases/tag/v9.3.8)
+identify the source and submodule revisions for the stock editor and server
+bundles. The DOCX picker fix from
 [Euro-Office/web-apps#320](https://github.com/Euro-Office/web-apps/pull/320)
-to the packaged JavaScript. It restores the native sprite icons in the
-page-number and text-wrapping pickers and preserves the upstream bundle's
-notices. The build regenerates the asset cache tag.
+is included in the upstream bundles. The build verifies the page-number and
+text-wrapping templates and regenerates the asset cache tag for the Okai overlay.
+
+The image updates Nginx from the Ubuntu 24.04 signed archive to the package
+version identified in `editor-engine/server/Dockerfile.level1`.
+[USN-9159-1](https://ubuntu.com/security/notices/USN-9159-1) and
+[USN-9182-1](https://ubuntu.com/security/notices/USN-9182-1) describe the fixes.

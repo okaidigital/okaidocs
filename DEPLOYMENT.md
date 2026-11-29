@@ -7,11 +7,11 @@ This workspace runs two containers with Docker Compose.
 - `editor-engine`: internal Okai Docs editor image built from `editor-engine/server/Dockerfile.level1`.
 - `editor-demo-gateway`: local browser/proxy harness built from `editor-demo-gateway/Dockerfile`.
 
-The `editor-engine` image starts from `ghcr.io/euro-office/documentserver:v9.3.1`
-by default. It installs the Node.js runtime dependencies required by the local
-server sources, copies `Common`, `DocService`, and `FileConverter`, removes
-Visio, keeps only PT-BR editor locales/help, merges Okai PT-BR locale overrides
-with the Euro-Office base locales, and embeds blank internal welcome/info pages.
+The `editor-engine` image uses the pinned Euro-Office 9.3.8 build. It keeps the
+packaged server, converter, SDK, and editor bundles together. The build updates
+the Nginx packages from Ubuntu, applies the Okai API and presentation changes,
+keeps PT-BR editor locales/help, and removes the Visio client assets. Compose
+and the gateway enforce the existing plugin policy.
 
 The `editor-demo-gateway` image serves the local browser page, restores blank starter files into `/app/files` when needed, signs editor configuration payloads with JWT, and proxies all remaining editor requests to `editor-engine` through the Compose network. The bundled blank files are still only a demo flow. Real document loading, save callbacks, Azure Storage writes, user identity, and platform versioning should live in the host platform integration and be passed to this gateway through a signed launch session.
 
@@ -84,20 +84,28 @@ Named volumes are used for mutable runtime data:
 - `okai_docs_engine_db`
 - `okai_docs_engine_rabbitmq`
 - `okai_docs_engine_redis`
+- `okai_docs_engine_data` at `/var/www/euro-office/Data`
+- `okai_docs_engine_lib` at `/var/lib/euro-office`
+- `okai_docs_engine_logs` at `/var/log/euro-office`
 - `okai_docs_demo_gateway_files`
+
+For an existing 9.3.1 deployment, follow the
+[9.3.8 persistence migration and rollback](docs/upgrades/euro-office-9.3.8.md).
+The preparation script initializes new volumes from the 9.3.8 image before
+copying the legacy files into them.
 
 ## Upstream And Licensing
 
 The default upstream image is Euro-Office DocumentServer:
 
 ```text
-ghcr.io/euro-office/documentserver:v9.3.1
+ghcr.io/euro-office/documentserver:v9.3.8@sha256:0f19cb676d48f85b826e199ac9e773ea12130f7d32bfc9a45e86aea320441b8a
 ```
 
 The Okai build overlays only the runtime pieces needed by this deployment. It
 keeps the Euro-Office AGPLv3 licensing posture for the packaged runtime while
 adding Okai-specific behavior such as iframe headers, brokered temporary saves,
-force-save proxying, UI restrictions, PT-BR locale overrides, and icon patches.
+force-save proxying, UI restrictions, PT-BR locale overrides, and ribbon icons.
 
 The runtime build context intentionally excludes unrelated legacy source trees.
 Before publishing a full source package, review any source tree outside the
