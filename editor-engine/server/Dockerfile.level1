@@ -105,3 +105,16 @@ RUN set -eu; \
   sed -i "s#^command=.*DocService/docservice\$#command=/usr/bin/node $server_root/DocService/sources/server.js#" /etc/supervisor/conf.d/ds-docservice.conf; \
   sed -i "s#^command=.*FileConverter/converter\$#command=/usr/bin/node $server_root/FileConverter/sources/convertermaster.js#" /etc/supervisor/conf.d/ds-converter.conf; \
   rm -rf /opt/okai-build
+
+COPY server/patches/docx-picker-icons.js /tmp/okd-docx-picker-icons.js
+RUN set -eu; \
+  engine_root="$(find /var/www -maxdepth 2 -type d -name documentserver -print -quit)"; \
+  test -n "$engine_root"; \
+  asset_hash="$(node /tmp/okd-docx-picker-icons.js "$engine_root")"; \
+  asset="$engine_root/web-apps/apps/documenteditor/main/app.js"; \
+  if test -f "$asset.gz"; then \
+    gzip -kf "$asset"; \
+    chown ds:ds "$asset.gz"; \
+  fi; \
+  documentserver-flush-cache.sh --hash "$asset_hash" --restart false; \
+  rm /tmp/okd-docx-picker-icons.js
